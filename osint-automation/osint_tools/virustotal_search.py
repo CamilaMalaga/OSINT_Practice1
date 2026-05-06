@@ -12,7 +12,7 @@ class VirusTotalScanner:
     async def get_subdomains(self, domain: str) -> Dict[str, Any]:
         """Get subdomains from VirusTotal"""
         if not self.api_key:
-            return {'error': 'VirusTotal API key not configured'}
+            return {'error': 'VirusTotal API key not configured - get one at virustotal.com', 'total_subdomains': 0, 'subdomains': []}
         
         headers = {
             'x-apikey': self.api_key

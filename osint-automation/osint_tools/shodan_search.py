@@ -4,6 +4,7 @@ import aiohttp
 from typing import Dict, Any, List
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+
 class ShodanScanner:
     def __init__(self):
         self.api_key = os.getenv('SHODAN_API_KEY')
@@ -14,9 +15,12 @@ class ShodanScanner:
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
     async def scan_domain(self, domain: str) -> Dict[str, Any]:
         """Search Shodan for domain-related findings"""
-        if not self.api:
-            return {'error': 'Shodan API key not configured'}
+        if not self.api_key:
+            return {'error': 'Shodan API key not configured - get one at shodan.io', 'total_results': 0, 'hosts': []}
         
+        if not self.api:
+            return {'error': 'Shodan API not initialized', 'total_results': 0, 'hosts': []}
+            
         try:
             # Search for domain in SSL certificates and HTTP titles
             query = f'hostname:{domain} OR ssl.cert.subject.CN:{domain} OR http.title:{domain}'

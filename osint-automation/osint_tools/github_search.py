@@ -12,8 +12,7 @@ class GitHubScanner:
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
     async def search_exposed_secrets(self, domain: str) -> Dict[str, Any]:
         """Search GitHub for exposed secrets related to domain"""
-        if not self.token:
-            return {'error': 'GitHub token not configured - rate limits will be low'}
+        headers = self.headers if self.token else {}
         
         async with aiohttp.ClientSession(headers=self.headers) as session:
             try:
