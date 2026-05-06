@@ -1,0 +1,27 @@
+# Core dependencies
+python-dotenv==1.0.0
+requests==2.31.0
+beautifulsoup4==4.12.2
+pandas==2.1.0
+pyyaml==6.0.1
+
+# Async and networking
+aiohttp==3.8.5
+asyncio==3.4.3
+
+# OSINT specific
+shodan==1.29.0
+virustotal-api==1.1.11
+censys==2.2.7
+dnspython==2.4.2
+
+# CLI and logging
+rich==13.5.2
+colorama==0.4.6
+
+# Utilities
+tenacity==8.2.3
+python-telegram-bot==20.6
+
+# For email pattern generation (replacement for hunter3)
+email-validator==2.1.0
